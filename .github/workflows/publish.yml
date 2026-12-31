@@ -39,10 +39,12 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
+      contents: read
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -65,8 +67,26 @@ jobs:
         cyclonedx-py environment --pyproject "$RUNNER_TEMP/pyproject.toml" --mc-type library \
           --output-file zipreport-lib.cdx.json "$RUNNER_TEMP/env/bin/python"
 
+    - uses: actions/upload-artifact@v7
+      with:
+        name: sbom
+        path: zipreport-lib.cdx.json
+
+  attach-sbom:
+    # separate job: the write token must not be available where third-party packages are installed
+    needs: sbom
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: sbom
+
     - name: Attach SBOM to the release
       env:
         GH_TOKEN: ${{ github.token }}
         TAG: ${{ github.event.release.tag_name }}
-      run: gh release upload "$TAG" zipreport-lib.cdx.json
+      run: gh release upload "$TAG" zipreport-lib.cdx.json --repo "$GITHUB_REPOSITORY"

@@ -32,3 +32,41 @@ jobs:
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
         password: ${{ secrets.PYPI_API_TOKEN }}
+
+  sbom:
+    # runs after publishing, so a failure here can't block a release
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+
+    - name: Generate SBOM
+      run: |
+        python -m pip install cyclonedx-bom==9.0.2
+        # clean environment with only the package and its dependencies
+        python -m venv --without-pip "$RUNNER_TEMP/env"
+        python -m pip --python "$RUNNER_TEMP/env/bin/python" install '.[weasyprint]'
+        # metadata is in setup.cfg, but cyclonedx-py only reads the main component from a pyproject.toml
+        "$RUNNER_TEMP/env/bin/python" - > "$RUNNER_TEMP/pyproject.toml" <<'EOF'
+        from importlib.metadata import metadata
+        meta = metadata("zipreport-lib")
+        print("[project]")
+        print('name = "{}"\nversion = "{}"\nlicense = "{}"'.format(meta["Name"], meta["Version"], meta["License"]))
+        print("dependencies =", [r.split(";")[0].strip() for r in meta.get_all("Requires-Dist")])
+        EOF
+        cyclonedx-py environment --pyproject "$RUNNER_TEMP/pyproject.toml" --mc-type library \
+          --output-file zipreport-lib.cdx.json "$RUNNER_TEMP/env/bin/python"
+
+    - name: Attach SBOM to the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.event.release.tag_name }}
+      run: gh release upload "$TAG" zipreport-lib.cdx.json

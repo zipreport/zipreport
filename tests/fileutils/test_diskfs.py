@@ -114,3 +114,30 @@ class TestDiskFs(BaseFsTest):
 
         # verify tree
         self.verify_tree(dfs)
+
+    def test_basepath_forms(self, tmp_path, monkeypatch):
+        root = tmp_path / "root"
+        root.mkdir()
+        (root / "in.txt").write_bytes(b"in")
+        (tmp_path / "out.txt").write_bytes(b"out")
+        (tmp_path / "root2").mkdir()
+        (tmp_path / "root2" / "out.txt").write_bytes(b"out")
+        monkeypatch.chdir(root)
+
+        for base in (".", "./", "", "../root", root):
+            dfs = DiskFs(base)
+            assert dfs.get("in.txt").read() == b"in", base
+            for name in ("../out.txt", "../root2/out.txt"):
+                with pytest.raises(FsError):
+                    dfs.get(name)
+
+        dfs = DiskFs("/")
+        assert dfs.exists(str(root / "in.txt")) is True
+
+    def test_parent_basepath_traversal(self, tmp_path, monkeypatch):
+        cwd = tmp_path / "a" / "b"
+        cwd.mkdir(parents=True)
+        (tmp_path / "out.txt").write_bytes(b"out")
+        monkeypatch.chdir(cwd)
+        with pytest.raises(FsError):
+            DiskFs("..").get("../out.txt")

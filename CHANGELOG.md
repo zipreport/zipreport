@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `json` template filter now escapes `<`, `>`, `&` and `'`, so untrusted data can't break out of a `<script>` tag
 - Overwritten files are now stored once in saved reports; rendering a report twice no longer produces a PDF with the old data
 - `ReportFile.save()` no longer closes the report, so the same report can be rendered and sent more than once (not from several threads at the same time)
+- Report templates can be loaded from `.`, including `zipreport debug .`, and `DiskFs` accepts `/`
+- `DiskFs` with a base path of `..` no longer allows reading files above it
 
 ## [2.3.0] - 2025-01-25
 

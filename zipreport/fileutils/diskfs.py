@@ -16,10 +16,7 @@ class DiskFs(FsInterface):
         Constructor
         :param path: filesystem path to use as root
         """
-        if isinstance(path, Path):
-            self._basepath = str(path)
-        else:
-            self._basepath = path
+        self._basepath = os.path.abspath(path)
 
     def get(self, name: str) -> io.BytesIO:
         """
@@ -164,8 +161,8 @@ class DiskFs(FsInterface):
         """
         result = os.path.normpath(os.path.join(self._basepath, path.lstrip(os.sep)))
         # prevent path traversal outside basepath
-        base = os.path.normpath(self._basepath)
-        if not result.startswith(base + os.sep) and result != base:
+        base = self._basepath
+        if result != base and not result.startswith(base.rstrip(os.sep) + os.sep):
             raise FsError(
                 "Path traversal detected: '{}' escapes base path".format(path)
             )

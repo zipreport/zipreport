@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated development dependencies and GitHub Actions
 
 ### Fixed
+- Loading `.zpt` files that contain directory entries, such as those created with `zip -r`, no longer fails with a `TypeError`
 - The `json` template filter now escapes `<`, `>`, `&` and `'`, so untrusted data can't break out of a `<script>` tag
 
 ## [2.3.0] - 2025-01-25

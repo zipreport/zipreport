@@ -1,7 +1,10 @@
 import os
 import tempfile
+import zipfile
 from pathlib import Path
 from shutil import rmtree
+
+import pytest
 
 from tests.utils import SAMPLE1_PATH
 from zipreport.report.builder import ReportFileBuilder
@@ -14,6 +17,7 @@ class TestLoader:
     temp_dir = "/tmp"
     temp_methods = [
         "test_loader_pass",
+        "test_issue_44_zpt_with_dir_entries",
     ]
 
     def setup_method(self, method):
@@ -46,3 +50,20 @@ class TestLoader:
         assert bundle is not None
         assert isinstance(bundle, ReportFile) is True
         assert bundle.get_param(MANIFEST_AUTHOR) is not None
+
+    def test_issue_44_zpt_with_dir_entries(self):
+        # same layout as "zip -r": directories are listed before their contents
+        destfile = Path(self.temp_dir) / "test.zpt"
+        with zipfile.ZipFile(destfile, "w") as z:
+            for name in ["manifest.json", "index.html"]:
+                z.write(Path(SAMPLE1_PATH) / name, name)
+            z.writestr("assets/", b"")
+            z.writestr("assets/images/", b"")
+            z.writestr("assets/images/foo.png", b"image")
+
+        try:
+            bundle = ReportFileLoader.load(destfile)
+        except TypeError as e:
+            pytest.fail("load() crashed on directory entries: {}".format(e))
+        assert bundle.get("assets/images/foo.png").read() == b"image"
+        assert bundle.get_fs().is_dir("assets/images") is True

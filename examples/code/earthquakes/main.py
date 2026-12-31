@@ -2,7 +2,7 @@
 #
 # This example demonstrates:
 # - D3.js visualizations (globe, radial timeline, circle packing, cross-section, map) rendered as vector graphics
-# - Data passed from Python to the browser (json filter)
+# - Data passed from Python to the browser (tojson filter)
 # - Full-bleed pages with plain CSS, without PagedJS
 #
 # A snapshot of 2025 is bundled with the report; any other year is downloaded from the USGS earthquake catalog.

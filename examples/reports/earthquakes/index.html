@@ -36,6 +36,6 @@
     </section>
 
     <script src="js/report.js"></script>
-    <script>drawReport({{ quakes|json }}, {{ year }});</script>
+    <script>drawReport({{ quakes|tojson }}, {{ year|tojson }});</script>
 </body>
 </html>

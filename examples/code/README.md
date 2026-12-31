@@ -47,7 +47,7 @@ Requires `numpy` and `matplotlib`.
 
 Illustrated field report that descends the Pacific, one ocean zone per page, featuring:
 - Full-bleed pages with vector artwork generated in Python at render time (`svg` filter)
-- Charts drawn in the browser from report data (`json` filter)
+- Charts drawn in the browser from report data (`tojson` filter)
 - Table of contents placed on a true-scale depth diagram, with PagedJS page numbers
 - Bundled open-licensed fonts, and no dependencies besides zipreport-lib
 

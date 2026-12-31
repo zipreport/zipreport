@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from typing import Union
 from uuid import uuid4
@@ -6,6 +5,7 @@ from uuid import uuid4
 import markupsafe
 from jinja2 import pass_environment
 from jinja2.defaults import DEFAULT_FILTERS
+from jinja2.utils import htmlsafe_json_dumps
 
 from zipreport.template.jinjaloader import JinjaReportLoader
 from zipreport.misc import html_tag
@@ -159,7 +159,7 @@ def do_json(*args) -> markupsafe.Markup:
             "Invalid number of arguments. json filter requires a variable"
         )
     try:
-        return markupsafe.Markup(json.dumps(args[0]))
+        return htmlsafe_json_dumps(args[0])
     except ValueError:
         raise
 

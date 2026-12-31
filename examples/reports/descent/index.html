@@ -53,7 +53,7 @@
             <div class="chart" id="chart-{{ zone.chart }}"></div>
             <p>{{ zone.chart_note }}</p>
         </figure>
-        <script>charts["{{ zone.chart }}"](document.getElementById("chart-{{ zone.chart }}"), {{ zone.chart_data|json }})</script>
+        <script>charts["{{ zone.chart }}"](document.getElementById("chart-{{ zone.chart }}"), {{ zone.chart_data|tojson }})</script>
         {% endif %}
         {% if zone.dives %}
         <div class="dives">

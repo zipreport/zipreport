@@ -2,6 +2,7 @@
 
 ## Latest Changes
 
+* The json template filter now escapes HTML characters, so untrusted data can't break out of a script tag;
 * Increased minimum supported Python version to 3.11;
 * Added Python 3.14 and 3.15 support;
 * Updated requests minimum dependency to >= 2.32.4;

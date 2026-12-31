@@ -3,7 +3,7 @@
 # This example demonstrates:
 # - Full-bleed pages with PagedJS, including page numbers and a table of contents placed at true scale
 # - Vector artwork generated in Python while the template is rendered (svg filter)
-# - Charts drawn in the browser from report data (json filter)
+# - Charts drawn in the browser from report data (tojson filter)
 # - Fonts bundled within the report
 #
 # It has no dependencies besides zipreport-lib.

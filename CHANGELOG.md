@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters
 - Updated development dependencies and GitHub Actions
 
+### Fixed
+- The `json` template filter now escapes `<`, `>`, `&` and `'`, so untrusted data can't break out of a `<script>` tag
+
 ## [2.3.0] - 2025-01-25
 
 ### Added

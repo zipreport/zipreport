@@ -1,4 +1,5 @@
 import base64
+import json
 from tests.render.filters.base import JinjaFilterTest, ImageParser
 from zipreport.template import JinjaRender
 from zipreport.template.jinja import filters
@@ -67,3 +68,10 @@ class TestJinjaFilters(JinjaFilterTest):
                 assert images[i][attr] == expected[attr]
             assert zpt.exists(images[i]["src"]) is True
             i += 1
+
+    def test_json_escapes_html(self):
+        data = {"name": "</script><script>alert('x') & more</script>", "values": [1, 2.5, None]}
+        result = str(filters.do_json(data))
+        for char in "<>&'":
+            assert char not in result
+        assert json.loads(result) == data

@@ -276,7 +276,8 @@ currently,
 only v2 is implemented.
 
 *timeout* is the HTTP timeout, in seconds, as used by the requests library. It applies separately to sending the report
-and to waiting for the response. The default is 30 seconds more than the job timeout (see *ReportJob.set_job_timeout()*).
+and to waiting for the response. The default, *None*, is 30 seconds more than the job timeout (see *ReportJob.set_job_timeout()*);
+use *(None, None)* to wait forever. *ZipReportClient* has the same parameter.
 
 Code example:
 
@@ -309,7 +310,8 @@ if result.success:
 #### MimeProcessor
 
 *MIMEProcessor* generates a multipart MIME email message with all local resources embedded. It requires no local
-storage.
+storage. If a local file is missing from the report, no message is generated: *result.success* is False, and
+*result.error* has the name of the file.
 
 Constructor:
 

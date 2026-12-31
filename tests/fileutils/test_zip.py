@@ -100,3 +100,29 @@ class TestZip(BaseZipTest):
                 assert saved.read("a.txt") == b"new", save
                 assert saved.read("b.txt") == b"other", save
         rmtree(tmp, ignore_errors=True)
+
+    def create_overwritten_zip(self):
+        source = io.BytesIO()
+        with zipfile.ZipFile(source, "w") as z:
+            for name in ("a.txt", "b.txt", "c.txt"):
+                z.writestr(name, name)
+        zfs = ZipFs(InMemoryZip(source))
+        zfs.add("a.txt", b"new", overwrite=True)
+        return source, zfs
+
+    def test_overwrite_keeps_source_buffer_valid(self):
+        source, zfs = self.create_overwritten_zip()
+        zfs.get_backend().get_buffer()
+        with zipfile.ZipFile(source) as z:
+            assert z.testzip() is None
+            assert z.read("b.txt") == b"b.txt"
+
+    def test_failed_save_keeps_other_files_readable(self):
+        source, zfs = self.create_overwritten_zip()
+        # damage the contents of c.txt (stored uncompressed, after its name)
+        source.seek(source.getvalue().index(b"c.txtc.txt") + 5)
+        source.write(b"X")
+        with pytest.raises(zipfile.BadZipFile):
+            zfs.get_backend().get_buffer()
+        assert zfs.get("a.txt").read() == b"new"
+        assert zfs.get("b.txt").read() == b"b.txt"

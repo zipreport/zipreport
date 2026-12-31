@@ -96,7 +96,7 @@ class TestMimeResources(BaseTest):
             "title": "t", "author": "a", "description": "d", "version": "1", "params": []
         }))
         for name in files:
-            (tmp_path / name).write_bytes(b"image")
+            (tmp_path / name).write_bytes(name.encode())
         zpt = ReportFileLoader.load(tmp_path)
         JinjaRender(zpt).render({})
         return MIMEProcessor().process(ReportJob(zpt))
@@ -126,9 +126,17 @@ class TestMimeResources(BaseTest):
         result = self.render(tmp_path, img, [name])
         assert result.success is True
         images = [p for p in result.report.walk() if p.get_content_type() == "image/png"]
-        assert [p.get_content() for p in images] == [b"image"]
+        assert [p.get_content() for p in images] == [name.encode()]
         link = "cid:" + images[0]["Content-ID"][1:-1]
         assert ("src", link) in self.parse(result.report.get_body(("html",)).get_content())[0][1]
+
+    def test_links_point_to_their_own_file(self, tmp_path):
+        html = '<link href="s.css"><img src="a.png"><img src=\'b.png\'/><IMG SRC="a.png">'
+        result = self.render(tmp_path, html, ["a.png", "b.png", "s.css"])
+        parts = {"cid:" + p["Content-ID"][1:-1]: p for p in result.report.walk() if p["Content-ID"]}
+        links = [attrs[0][1] for _, attrs in self.parse(result.report.get_body(("html",)).get_content()) if attrs]
+        names = [parts[link].get_payload(decode=True) if link in parts else link for link in links]
+        assert names == [b"s.css", b"a.png", b"b.png", b"a.png"]
 
     def parse(self, html):
         found = []

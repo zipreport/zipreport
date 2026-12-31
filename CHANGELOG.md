@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Python 3.14 and 3.15 support
 - `descent` example: illustrated report with full-bleed generative artwork
 - `earthquakes` example: a year of USGS earthquake data visualized with D3.js
+- `timeout` parameter in `ZipReport` and `ZipReportClient`
 
 ### Changed
 - Increased minimum supported Python version to 3.11
@@ -18,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Server integration tests now start zipreport-server via testcontainers (replaces tox-docker), and are no longer skipped
 - Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters
 - Updated development dependencies and GitHub Actions
+- `ZipReport` and `ZipReportClient` no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout
+- `MIMEProcessor.process()` now returns a failed `JobResult` when a file is missing, instead of raising `FsError`; check `result.success`
+- `MIMEProcessor` no longer rewrites file names outside `src` attributes and the `href` of `link` tags, such as in `background` attributes or Outlook conditional comments
 
 ### Fixed
 - Loading `.zpt` files that contain directory entries, such as those created with `zip -r`, no longer fails with a `TypeError`
@@ -26,10 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ReportFile.save()` no longer closes the report, so the same report can be rendered and sent more than once (not from several threads at the same time)
 - Report templates can be loaded from `.`, including `zipreport debug .`, and `DiskFs` accepts `/`
 - `DiskFs` with a base path of `..` no longer allows reading files above it
-- `ZipReport` and `ZipReportClient` no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout; set the new `timeout` parameter if you need longer
 - `MIMEProcessor` now supports `data:` and `cid:` sources, query strings, `./` paths and percent-encoded file names
-- `MIMEProcessor.process()` now returns a failed `JobResult` when a file is missing, instead of raising `FsError`
-- `MIMEProcessor` no longer rewrites file names outside `src` attributes and the `href` of `link` tags, such as in `background` attributes or Outlook conditional comments
 - PDFs made with `WeasyPrintProcessor` now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files
 
 ## [2.3.0] - 2025-01-25

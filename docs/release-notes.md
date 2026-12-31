@@ -10,11 +10,11 @@
 * Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters;
 * Overwritten files are now stored once in saved reports; rendering a report twice no longer produces a PDF with the old data;
 * ReportFile.save() no longer closes the report, so the same report can be rendered and sent more than once (not from several threads at the same time);
-* Report templates can be loaded from ., including zipreport debug ., and DiskFs accepts /;
-* DiskFs with a base path of .. no longer allows reading files above it;
+* Report templates can be loaded from `.`, including `zipreport debug .`, and DiskFs accepts `/`;
+* DiskFs with a base path of `..` no longer allows reading files above it;
 * ZipReport and ZipReportClient no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout; set the new timeout parameter if you need longer;
 * MIMEProcessor now supports data: and cid: sources, query strings, ./ paths and percent-encoded file names;
-* MIMEProcessor.process() now returns a failed JobResult when a file is missing, instead of raising FsError;
+* MIMEProcessor.process() now returns a failed JobResult when a file is missing, instead of raising FsError; check result.success;
 * MIMEProcessor no longer rewrites file names outside src attributes and the href of link tags, such as in background attributes or Outlook conditional comments;
 * PDFs made with WeasyPrintProcessor now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files;
 

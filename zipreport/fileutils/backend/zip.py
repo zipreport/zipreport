@@ -1,3 +1,4 @@
+import copy
 import io
 import os
 import zipfile
@@ -70,7 +71,8 @@ class InMemoryZip:
             with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as dest:
                 dest.comment = self._zip.comment
                 for info in latest.values():
-                    dest.writestr(info, self._zip.read(info))
+                    # writestr() changes the entry, and the original archive still needs it
+                    dest.writestr(copy.copy(info), self._zip.read(info))
             self._zip.close()
             self._buffer = buffer
         else:

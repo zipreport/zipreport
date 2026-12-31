@@ -13,10 +13,16 @@
 Transform HTML templates into beautiful PDF or MIME reports, with full CSS and client Javascript support, under a
 permissive license.
 
+[![Seven pages of the descent example, from the ocean surface to the Challenger Deep](https://raw.githubusercontent.com/zipreport/zipreport/master/examples/samples/descent_preview.jpg)](examples/samples/descent_output.pdf)
+
+*[Eleven kilometres down](examples/code/descent/): a Jinja template, artwork generated in Python and charts drawn in the
+browser, rendered as a single [PDF](examples/samples/descent_output.pdf).*
+
 **PagedJS Examples:**
 
 | Example                                                   | Description                                             | Output                                                 |
 |-----------------------------------------------------------|---------------------------------------------------------|--------------------------------------------------------|
+| [descent](examples/code/descent/)                         | Illustrated report with full-bleed generative artwork   | [PDF](examples/samples/descent_output.pdf)             |
 | [pagedjs](examples/code/pagedjs/)                         | Basic PagedJS with matplotlib graphics and radar charts | [PDF](examples/samples/pagedjs_output.pdf)             |
 | [executive_report](examples/code/executive_report/)       | Modern executive report with KPIs, charts, and TOC      | [PDF](examples/samples/executive_report_output.pdf)    |
 | [product_brochure](examples/code/product_brochure/)       | Software product brochure with pricing and testimonials | [PDF](examples/samples/product_brochure_output.pdf)    |
@@ -34,7 +40,7 @@ permissive license.
 
 **Requirements**:
 
-- Python >= 3.10
+- Python >= 3.11
 - Jinja2 >= 3.1
 - Compatible backend for PDF generation (zipreport-server or WeasyPrint);
 
@@ -101,7 +107,7 @@ report_data = {
 zpt = ReportFileLoader.load(report_file)
 
 # initialize api client
-client = ZipReport("https://127.0.0.1:6543", "secretKey")
+client = ZipReport("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789")
 job = client.create_job(zpt)
 
 # generate a PDF by calling the processor, using the API client
@@ -119,21 +125,12 @@ if result.success:
 Running the test suite:
 
 ```shell script
-$ pip install pytest pillow
+$ pip install -r requirements-dev.txt
 $ pytest tests/
 ```
 
-Integration tests that require a running [zipreport-server](https://github.com/zipreport/zipreport-server)
-are skipped by default. To enable them:
-
-```shell script
-$ ZIPREPORT_SERVER=1 pytest tests/
-```
-
-The server host, port and API key can be configured via environment variables:
-
-- `ZIPREPORT_API_PORT` - server port (default: 6543)
-- `ZIPREPORT_API_KEY` - API key (default: somePassword)
+Integration tests in `tests/server/` start a [zipreport-server](https://github.com/zipreport/zipreport-server) container
+using [testcontainers](https://testcontainers-python.readthedocs.io/), and require a running Docker daemon.
 
 ### Paged.js
 

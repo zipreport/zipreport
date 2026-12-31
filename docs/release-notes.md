@@ -2,6 +2,11 @@
 
 ## Latest Changes
 
+* Increased minimum supported Python version to 3.11;
+* Added Python 3.14 and 3.15 support;
+* Updated requests minimum dependency to >= 2.32.4;
+* Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters;
+
 ## 2.3.0
 
 ### Features

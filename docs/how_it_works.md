@@ -236,7 +236,7 @@ report_data = {
 zpt = ReportFileLoader.load("simple.zpt")
 
 # initialize api client
-api_client = ZipReportClient("https://127.0.0.1:6543", "secretKey")
+api_client = ZipReportClient("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789")
 
 # first step:
 # render the template using the report_data dict
@@ -295,7 +295,7 @@ report_data = {
 zpt = ReportFileLoader.load("reports/simple.zpt")
 
 # render the report using ZipReport helper class
-result = ZipReport("https://127.0.0.1:6543", "someSecret").render_defaults(zpt, report_data)
+result = ZipReport("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789").render_defaults(zpt, report_data)
 
 # if PDF generation was successful, save file
 if result.success:

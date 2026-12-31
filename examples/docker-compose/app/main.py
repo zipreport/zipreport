@@ -11,7 +11,7 @@ from zipreport.report import ReportFileLoader
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "http://127.0.0.1:6543")
-ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "somePassword")
+ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "zipreport-example-key-change-me-0123456789")
 
 REPORT_PATH = Path("/reports/simple")
 OUTPUT_PATH = Path("/output/report.pdf")

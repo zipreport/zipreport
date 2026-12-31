@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import cm
 from matplotlib.ticker import LinearLocator, FormatStrFormatter
 
 from zipreport import ZipReport
@@ -16,8 +15,8 @@ from zipreport.report import ReportFileBuilder, ReportFileLoader, ReportJob, Rep
 # required to support 3d plotting
 from mpl_toolkits.mplot3d import Axes3D
 
-ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "https://127.0.0.1:6543")
-ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "somePassword")
+ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "http://127.0.0.1:6543")
+ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "zipreport-example-key-change-me-0123456789")
 
 
 class PagedJSReport:
@@ -122,7 +121,7 @@ class PagedJSReport:
 
         # Plot the surface.
         surf = ax.plot_surface(
-            X, Y, Z, cmap=cm.get_cmap("coolwarm"), linewidth=0, antialiased=False
+            X, Y, Z, cmap="coolwarm", linewidth=0, antialiased=False
         )
 
         # Customize the z axis.

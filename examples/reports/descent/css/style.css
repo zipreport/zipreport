@@ -1,0 +1,65 @@
+@font-face { font-family: "Caslon"; font-style: italic; font-weight: 400 700; src: url("../fonts/LibreCaslonText-Italic.ttf"); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url("../fonts/Barlow-Regular.ttf"); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("../fonts/Barlow-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../fonts/BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../fonts/BarlowCondensed-SemiBold.ttf"); }
+
+/* zipreport-server rounds A4 up to about 211 x 297.35mm; matching it avoids a white hairline around full-bleed pages */
+@page { size: 211.06mm 297.35mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10.5pt/1.45 "Barlow", sans-serif; color: #fff; }
+a { color: inherit; text-decoration: none; }
+
+/* one section per page; every child is placed on the sheet in mm */
+.sheet { position: relative; width: 211.06mm; height: 297.3mm; overflow: hidden; break-after: page; }
+.sheet:last-of-type { break-after: auto; }
+.sheet > * { position: absolute; }
+.sheet > .art { inset: 0; width: 211.06mm; height: 297.35mm; }
+h1, h2 { font-family: "Caslon", serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+
+.cover h1 { left: 15mm; top: 112mm; width: 130mm; font-size: 67pt; line-height: .98; }
+.cover .subtitle { left: 17mm; top: 193mm; width: 92mm; font-size: 14pt; line-height: 1.35; font-weight: 500; }
+
+.overview h2 { left: 15mm; top: 15mm; font-size: 32pt; line-height: 1; }
+.overview nav { position: static; }
+.overview nav a { position: absolute; left: 16mm; width: 62mm; padding-top: 1.6mm; }
+.overview nav b { display: block; font: italic 400 17pt/1.1 "Caslon", serif; }
+.overview nav a::after { content: target-counter(attr(href), page); position: absolute; right: 0; top: 1.6mm; font: 600 15pt/1.25 "Barlow Condensed", sans-serif; }
+.overview nav span { font: 500 10.5pt/1.3 "Barlow Condensed", sans-serif; }
+.overview .everest { left: 153.5mm; top: 214mm; font: 500 11.5pt/1.25 "Barlow Condensed", sans-serif; }
+.overview .floor { right: 6mm; top: 274mm; font: 600 12pt/1.2 "Barlow Condensed", sans-serif; }
+
+.tick { right: 7.5mm; transform: translateY(-50%); font: 500 9.5pt/1 "Barlow Condensed", sans-serif; }
+
+.zone header { left: 15mm; top: 14mm; width: 118mm; }
+.zone h2 { font-size: 54pt; line-height: 1.05; }
+.zone .lead { margin-top: 2mm; width: 104mm; font-size: 12.5pt; line-height: 1.4; font-weight: 500; }
+.zone .caption { left: 16mm; top: 211mm; width: 84mm; font: italic 400 10pt/1.45 "Caslon", serif; }
+.zone .folio { left: 16mm; bottom: 8mm; font: 600 11pt/1 "Barlow Condensed", sans-serif; }
+.zone .folio::after { content: counter(page); }
+
+.marker { left: 150mm; width: 41mm; padding-left: 5mm; font: 500 10pt/1.2 "Barlow Condensed", sans-serif; transform: translateY(-2mm); }
+.marker b { display: block; font-size: 13pt; line-height: 1.1; font-weight: 600; }
+.marker::before { content: ""; position: absolute; left: -1.5mm; top: .5mm; width: 3mm; height: 3mm; border-radius: 50%; background: #ff7d4d; border: .5mm solid #fff; }
+
+figure { left: 16mm; top: 229mm; width: 116mm; }
+figcaption { font-weight: 500; font-size: 12pt; line-height: 1.2; }
+figure > p { font: 500 9.5pt/1.2 "Barlow Condensed", sans-serif; }
+.chart { height: 40mm; margin: 1mm 0; }
+.chart svg { display: block; }
+.chart text { font: 500 3.4px "Barlow Condensed", sans-serif; fill: #fff; }
+.chart text.value { font-size: 4.4px; font-weight: 600; }
+.chart .axis { stroke: #fff; stroke-width: .25; stroke-opacity: .7; }
+.chart .line { fill: none; stroke: #fff; stroke-width: .7; stroke-linejoin: round; }
+.chart .area { fill: #fff; fill-opacity: .16; }
+.chart .area.strong { fill-opacity: .24; }
+.chart .dot { fill: #ff7d4d; }
+.chart .bar { fill: #fff; fill-opacity: .55; }
+.chart .bar.last { fill: #ff7d4d; fill-opacity: 1; }
+
+.dives { left: 16mm; top: 100mm; width: 100mm; }
+.dives h3 { font: 500 12pt/1.2 "Barlow", sans-serif; margin-bottom: 2mm; }
+.dives p { font-size: 11pt; line-height: 1.3; margin-bottom: 1.5mm; }
+.dives b { display: block; font: italic 400 21pt/1.1 "Caslon", serif; }
+.sources { left: 26mm; bottom: 7.5mm; width: 118mm; font: 500 7.5pt/1.3 "Barlow Condensed", sans-serif; }

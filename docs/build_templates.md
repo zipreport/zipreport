@@ -231,7 +231,7 @@ if __name__ == "__main__":
     }
 
     # render using zipreport-cli processor
-    result = ZipReport("https://127.0.0.1:6543", "somePassword").render_defaults(report, report_data)
+    result = ZipReport("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789").render_defaults(report, report_data)
     if not result.success:
         print("An error occured while generating the pdf:", result.error)
         exit(1)
@@ -326,7 +326,7 @@ The class can then be used to create the wrapper object, and passed to an existi
 my_wrapper = MyCustomWrapper()
 
 # render using zipreport processor
-processor = ZipReport("https://127.0.0.1:6543", "somePassword")
+processor = ZipReport("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789")
 result = processor.render_defaults(
     report,
     report_data,

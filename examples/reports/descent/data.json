@@ -1,0 +1,53 @@
+{
+  "title": "Eleven kilometres down",
+  "subtitle": "A field report from the surface of the Pacific to the floor of the Challenger Deep",
+  "art_cover": "",
+  "art_overview": "",
+  "sources": "Depths: NOAA, Guinness World Records, Greenaway et al. 2021. Temperatures: Argo floats, 2018 onwards. Light-making animals: Martini and Haddock 2017. Pressures are calculated from depth. Light and migration charts are simplified models.",
+  "zones": [
+    {
+      "id": "sunlight", "name": "Sunlight", "start": 0, "end": 200, "step": 50, "art": "",
+      "lead": "Almost everything that photosynthesises in the open ocean does it here, in the top 200 metres.",
+      "caption": "Sardines close ranks into a bait ball. No fish leads; each one reacts to its neighbours.",
+      "chart": "light", "chart_title": "Light runs out by 200 metres",
+      "chart_data": [[0, 100], [25, 56], [50, 32], [75, 18], [100, 10], [125, 5.6], [150, 3.2], [175, 1.8], [200, 1]],
+      "chart_note": "Share of surface light left in the clearest ocean water",
+      "markers": [[40, "Recreational scuba limit"], [100, "A tenth of the light left"]]
+    },
+    {
+      "id": "twilight", "name": "Twilight", "start": 200, "end": 1000, "step": 200, "art": "",
+      "lead": "A little sunlight gets this far, but too little to grow by. Many animals hide by being transparent.",
+      "caption": "A jellyfish has no brain, heart or bones, and is about 95 per cent water.",
+      "chart": "migration", "chart_title": "Every night, animals swim up to feed",
+      "chart_data": [[0, 90], [3, 95], [5, 180], [7, 390], [9, 480], [12, 510], [15, 480], [17, 390], [19, 180], [21, 95], [24, 90]],
+      "chart_note": "Depth of the migrating layer over 24 hours, in metres",
+      "markers": [[332, "Deepest scuba dive, 2014"], [564, "Deepest emperor penguin dive"], [828, "Height of the Burj Khalifa"]]
+    },
+    {
+      "id": "midnight", "name": "Midnight", "start": 1000, "end": 4000, "step": 500, "art": "",
+      "lead": "The sun never reaches this water. About three in four animals seen between the surface and here make their own light.",
+      "caption": "A comb jelly's rainbow is not its own glow. Its beating combs split the lamp's white light.",
+      "chart": "temperature", "chart_title": "The cold arrives early, then stays",
+      "chart_data": [[0, 29.2], [100, 27.3], [200, 16.2], [300, 10.2], [400, 8.3], [600, 6.5], [1000, 4.5], [1900, 2.3], [3000, 1.6], [4000, 1.5]],
+      "chart_note": "Average temperature by depth near the Mariana Trench, in °C",
+      "markers": [[2992, "Deepest whale dive on record"], [3682, "Average depth of the ocean"], [3800, "Wreck of the Titanic"]]
+    },
+    {
+      "id": "abyss", "name": "Abyss", "start": 4000, "end": 6000, "step": 500, "art": "",
+      "lead": "Flat plains of silt, covering roughly as much of the planet as all of its land. Most food drifts down from above.",
+      "caption": "The dumbo octopus swims by flapping its ear-like fins, and swallows its prey whole.",
+      "chart": "pressure", "chart_title": "One more atmosphere every ten metres",
+      "chart_data": [["Twilight, 1,000 m", 101], ["Abyss, 4,000 m", 406], ["Hadal, 6,000 m", 612], ["Trench floor, 10,935 m", 1127]],
+      "chart_note": "Pressure in bar. A car tyre holds a little over 2.",
+      "markers": [[4280, "Average depth of the Pacific"], [4791, "Wreck of the Bismarck"]]
+    },
+    {
+      "id": "hadal", "name": "Hadal", "start": 6000, "end": 11500, "step": 1000, "art": "",
+      "lead": "Little of the ocean goes below six kilometres, and most that does is trench. The deepest is the Challenger Deep, at 10,935 metres.",
+      "caption": "",
+      "chart": "", "chart_title": "", "chart_data": [], "chart_note": "",
+      "markers": [[8336, "Deepest fish ever filmed, 2022"], [8849, "Everest would end here"]],
+      "dives": [["1960", "Piccard and Walsh, Trieste"], ["2012", "James Cameron, solo"], ["2019", "Victor Vescovo, Limiting Factor"]]
+    }
+  ]
+}

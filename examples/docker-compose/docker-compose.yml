@@ -1,6 +1,6 @@
 services:
   zipreport-server:
-    image: ghcr.io/zipreport/zipreport-server:2.3.1
+    image: ghcr.io/zipreport/zipreport-server:3.1.0
     ports:
       - "6543:6543"
     volumes:
@@ -12,7 +12,7 @@ services:
       - zipreport-server
     environment:
       - ZIPREPORT_URL=http://zipreport-server:6543
-      - ZIPREPORT_KEY=somePassword
+      - ZIPREPORT_KEY=zipreport-example-key-change-me-0123456789
     volumes:
       - ../reports:/reports:ro
       - ./output:/output

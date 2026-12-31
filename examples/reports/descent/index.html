@@ -1,0 +1,81 @@
+{% macro km(n) %}{{ "{:,}".format(n) }}{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <script src="https://unpkg.com/pagedjs@0.5.0/dist/paged.polyfill.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/charts.js"></script>
+</head>
+<body>
+    <section class="sheet cover">
+        {{ art_cover|svg(None, "Research vessel above the open ocean", class="art") }}
+        <h1>{{ title }}</h1>
+        <p class="subtitle">{{ subtitle }}</p>
+    </section>
+
+    <section class="sheet overview">
+        {{ art_overview|svg(None, "Ocean zones at true scale beside an inverted Mount Everest", class="art") }}
+        <h2>The way down, to scale</h2>
+        <nav>
+            {% for zone in zones %}
+            <a href="#{{ zone.id }}" style="top: {{ [42, 59, 76, 126.13, 168.2][loop.index0] }}mm">
+                <b>{{ zone.name }}</b>
+                <span>{% if zone.id == "hadal" %}below {{ km(zone.start) }} m{% else %}{{ km(zone.start) }} to {{ km(zone.end) }} m{% endif %}</span>
+            </a>
+            {% endfor %}
+        </nav>
+        <p class="everest">Mount Everest,<br>upside down:<br>8,849 m</p>
+        {% for depth in range(0, 11000, 1000) %}
+        <span class="tick" style="top: {{ 42 + depth * 230 / 10935 }}mm">{{ km(depth) }}</span>
+        {% endfor %}
+        <p class="floor">Challenger Deep, 10,935 m</p>
+    </section>
+
+    {% for zone in zones %}
+    <section class="sheet zone {{ zone.id }}" id="{{ zone.id }}">
+        {{ zone.art|svg(None, zone.name ~ " zone", class="art") }}
+        <header>
+            <h2>{{ zone.name }}</h2>
+            <p class="lead">{{ zone.lead }}</p>
+        </header>
+        {% for depth in range(zone.start + zone.step, zone.end, zone.step) %}
+        <span class="tick" style="top: {{ (depth - zone.start) / (zone.end - zone.start) * 297 }}mm">{{ km(depth) }}</span>
+        {% endfor %}
+        {% for depth, label in zone.markers %}
+        <p class="marker" style="top: {{ (depth - zone.start) / (zone.end - zone.start) * 297 }}mm"><b>{{ km(depth) }} m</b>{{ label }}</p>
+        {% endfor %}
+        {% if zone.caption %}<p class="caption">{{ zone.caption }}</p>{% endif %}
+        {% if zone.chart %}
+        <figure>
+            <figcaption>{{ zone.chart_title }}</figcaption>
+            <div class="chart" id="chart-{{ zone.chart }}"></div>
+            <p>{{ zone.chart_note }}</p>
+        </figure>
+        <script>charts["{{ zone.chart }}"](document.getElementById("chart-{{ zone.chart }}"), {{ zone.chart_data|json }})</script>
+        {% endif %}
+        {% if zone.dives %}
+        <div class="dives">
+            <h3>Three landmark dives</h3>
+            {% for year, who in zone.dives %}<p><b>{{ year }}</b>{{ who }}</p>{% endfor %}
+        </div>
+        <p class="sources">{{ sources }}</p>
+        {% endif %}
+        <span class="folio"></span>
+    </section>
+    {% endfor %}
+
+    <script>
+        class DescentHandler extends Paged.Handler {
+            async afterPreview() {
+                await document.fonts.ready;
+                await Promise.all([...document.images].map((img) => img.decode().catch(() => null)));
+                // signal zipreport-server that the document is ready
+                console.log("zpt-view-ready");
+            }
+        }
+        Paged.registerHandlers(DescentHandler);
+    </script>
+</body>
+</html>

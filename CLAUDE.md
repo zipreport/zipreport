@@ -27,11 +27,11 @@ coverage run -m pytest --cov=zipreport --cov-append --cov-report=term-missing
 # Lint
 flake8 zipreport/ tests/ setup.py
 
-# Full test matrix via tox (runs flake8 + tests on py39-py313)
+# Full test matrix via tox (runs flake8 + tests on py311-py315)
 tox
 ```
 
-**Note:** Server integration tests (`tests/server/`) require a running zipreport-server Docker container. Tox handles this automatically via `tox-docker`. For local runs without Docker, only unit tests in `tests/fileutils/`, `tests/report/`, `tests/render/`, and `tests/processors/` will pass.
+**Note:** Server integration tests (`tests/server/`) start a zipreport-server container via `testcontainers`, so they need a running Docker daemon and fail without one. Without Docker, run only `tests/fileutils/`, `tests/report/`, `tests/render/`, and `tests/processors/`.
 
 ## Architecture
 
@@ -81,5 +81,5 @@ Entry point: `cli/console.py:main()`. Commands are classes extending `CliCommand
 ## Style
 
 - Max line length: 120 characters
-- Python 3.10+
+- Python 3.11+
 - Flake8 with ignored rules: E203, E501, W503, W504, F401, F403

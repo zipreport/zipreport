@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Python 3.14 and 3.15 support
+- `descent` example: illustrated report with full-bleed generative artwork
+
+### Changed
+- Increased minimum supported Python version to 3.11
+- Updated requests minimum dependency to >= 2.32.4
+- Server integration tests now start zipreport-server via testcontainers (replaces tox-docker), and are no longer skipped
+- Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters
+- Updated development dependencies and GitHub Actions
+
 ## [2.3.0] - 2025-01-25
 
 ### Added

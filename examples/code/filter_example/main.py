@@ -11,8 +11,8 @@ from PIL import Image
 from zipreport import ZipReport
 from zipreport.report import ReportFileBuilder, ReportFileLoader
 
-ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "https://127.0.0.1:6543")
-ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "somePassword")
+ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "http://127.0.0.1:6543")
+ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "zipreport-example-key-change-me-0123456789")
 
 
 def render_image(color="red", format="PNG"):

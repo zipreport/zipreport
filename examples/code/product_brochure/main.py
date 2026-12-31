@@ -20,7 +20,7 @@ from zipreport import ZipReport
 from zipreport.report import ReportFileBuilder, ReportFileLoader, ReportJob
 
 ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "http://127.0.0.1:6543")
-ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "somePassword")
+ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "zipreport-example-key-change-me-0123456789")
 
 # Path to the report template
 REPORT_PATH = Path(__file__).parent.parent.parent / "reports" / "product_brochure"

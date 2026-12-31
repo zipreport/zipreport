@@ -1,7 +1,5 @@
 {
   "apiServer": {
-    "options": {
-      "authTokenSecret": "somePassword"
-    }
+    "authTokenSecret": "zipreport-example-key-change-me-0123456789"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "author": "ZipReport",
+  "title": "Eleven kilometres down",
+  "description": "Illustrated field report with full-bleed generative artwork, browser-drawn charts and bundled fonts",
+  "version": "1.0.0",
+  "useJSEvent": true,
+  "params": ["title", "subtitle", "art_cover", "art_overview", "zones", "sources"]
+}

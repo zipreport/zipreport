@@ -14,14 +14,12 @@ The generated PDF will be written to `./output/report.pdf`.
 
 ### Server Configuration
 
-The zipreport-server (v2.3.0+) uses a JSON configuration file. Edit `config/config.json` to change the API key:
+The zipreport-server (v3.x) uses a JSON configuration file. Edit `config/config.json` to change the API key (at least 32 characters):
 
 ```json
 {
   "apiServer": {
-    "options": {
-      "authTokenSecret": "somePassword"
-    }
+    "authTokenSecret": "zipreport-example-key-change-me-0123456789"
   }
 }
 ```
@@ -31,7 +29,7 @@ The zipreport-server (v2.3.0+) uses a JSON configuration file. Edit `config/conf
 | Variable         | Description                            | Default                        |
 |------------------|----------------------------------------|--------------------------------|
 | `ZIPREPORT_URL`  | Server URL (used by the app container) | `http://zipreport-server:6543` |
-| `ZIPREPORT_KEY`  | API key (must match config.json)       | `somePassword`                 |
+| `ZIPREPORT_KEY`  | API key (must match config.json)       | `zipreport-example-key-change-me-0123456789` |
 
 ## Customizing the Report Template
 

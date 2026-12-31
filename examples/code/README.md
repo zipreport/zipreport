@@ -3,15 +3,15 @@
 Most examples require a zipreport-server instance running locally. A Docker-based instance can be started with:
 
 ```shell
-docker run -d -p 6543:6543 -e ZIPREPORT_API_KEY="somePassword" ghcr.io/zipreport/zipreport-server:2.3.1
+docker run -d -p 6543:6543 -e ZIPREPORT_API_KEY="zipreport-example-key-change-me-0123456789" ghcr.io/zipreport/zipreport-server:3.1.0
 ```
 
 ## Configuration
 
 All examples that use zipreport-server read the connection settings from environment variables:
 
-- `ZIPREPORT_URL` - Server URL (default: `https://127.0.0.1:6543`)
-- `ZIPREPORT_KEY` - API key (default: `somePassword`)
+- `ZIPREPORT_URL` - Server URL (default: `http://127.0.0.1:6543`)
+- `ZIPREPORT_KEY` - API key (default: `zipreport-example-key-change-me-0123456789`)
 
 ## Examples
 
@@ -42,6 +42,14 @@ Modern executive report template with PagedJS featuring:
 - Running headers and footers
 
 Requires `numpy` and `matplotlib`.
+
+### descent
+
+Illustrated field report that descends the Pacific, one ocean zone per page, featuring:
+- Full-bleed pages with vector artwork generated in Python at render time (`svg` filter)
+- Charts drawn in the browser from report data (`json` filter)
+- Table of contents placed on a true-scale depth diagram, with PagedJS page numbers
+- Bundled open-licensed fonts, and no dependencies besides zipreport-lib
 
 ### product_brochure
 

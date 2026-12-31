@@ -17,8 +17,8 @@ from pathlib import Path
 from zipreport import ZipReport
 from zipreport.report import ReportFileLoader
 
-ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "https://127.0.0.1:6543")
-ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "somePassword")
+ZIPREPORT_URL = os.getenv("ZIPREPORT_URL", "http://127.0.0.1:6543")
+ZIPREPORT_KEY = os.getenv("ZIPREPORT_KEY", "zipreport-example-key-change-me-0123456789")
 
 # Path to Chrome-compatible print_css report template
 REPORT_PATH = Path(__file__).parent / ".." / ".." / "reports" / "print_css_chrome"

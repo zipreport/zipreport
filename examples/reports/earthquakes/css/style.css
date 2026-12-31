@@ -1,0 +1,49 @@
+@font-face { font-family: "Sofia Condensed"; font-weight: 100 900; src: url("../fonts/SofiaSansExtraCondensed.ttf"); }
+@font-face { font-family: "Sofia"; font-weight: 100 900; src: url("../fonts/SofiaSans.ttf"); }
+
+/* zipreport-server rounds A4 up to about 211 x 297.35mm; matching it avoids a white hairline around full-bleed pages */
+@page { size: 211.06mm 297.35mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 500 12pt/1.4 "Sofia", sans-serif; color: #17110f; }
+
+section { position: relative; width: 211.06mm; height: 297.3mm; overflow: hidden; break-after: page; background: #fbf3ee; }
+section:last-of-type { break-after: auto; }
+section > * { position: absolute; }
+section > svg { inset: 0; width: 100%; height: 100%; }
+h1, h2 { font-family: "Sofia Condensed", sans-serif; font-weight: 800; letter-spacing: -.01em; }
+h2 { left: 15mm; top: 13mm; width: 178mm; font-size: 46pt; line-height: .95; }
+.lead { left: 15.5mm; }
+
+svg text { font: 600 3.5px "Sofia", sans-serif; fill: #17110f; }
+svg .grid { fill: none; stroke: #17110f; stroke-width: .15; stroke-opacity: .28; }
+svg .name { font-weight: 750; font-size: 3.9px; }
+
+.cover { background: #e63a1e; color: #fff; }
+.cover h1 { left: 14mm; top: 11mm; width: 180mm; font-size: 118pt; line-height: .82; }
+.cover .lead { left: 84mm; top: 55mm; width: 96mm; font-size: 14pt; line-height: 1.35; }
+.cover text { fill: #fff; font-size: 4.4px; }
+.cover .big { font: 800 13px "Sofia Condensed", sans-serif; }
+.cover .leader { fill: none; stroke: #fff; stroke-width: .35; }
+
+.timeline .lead { top: 33mm; width: 128mm; }
+.timeline .month { font-size: 3.7px; }
+.timeline .scale { font-weight: 750; font-size: 3.4px; paint-order: stroke; stroke: #fff; stroke-width: 1.4px; }
+.timeline .name { paint-order: stroke; stroke: #fff; stroke-width: 1.2px; }
+.timeline .center { font: 800 17px "Sofia Condensed", sans-serif; }
+
+.energy { background: #17110f; color: #fbf3ee; }
+.energy h2 { width: 130mm; }
+.energy .lead { top: 48mm; width: 134mm; }
+.energy .giant { font: 800 62px "Sofia Condensed", sans-serif; fill: #fff; }
+.energy .giant-name { font-size: 6.4px; fill: #fff; }
+.energy .inside { font-family: "Sofia Condensed", sans-serif; font-weight: 800; fill: #17110f; }
+.energy ol { left: 15.5mm; top: 264mm; width: 180mm; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 6mm; }
+.energy li { display: flex; gap: 2.5mm; align-items: baseline; font-size: 9pt; line-height: 1.2; }
+.energy li b { font: 800 21pt/1 "Sofia Condensed", sans-serif; }
+
+.deep h2 { font-size: 42pt; }
+.deep .lead { top: 48mm; width: 128mm; }
+.deep .surface { stroke: #17110f; stroke-width: .6; }
+.deep .map-title { left: 15.5mm; top: 175mm; font-weight: 650; }
+.deep .source { left: 15.5mm; top: 285mm; width: 180mm; font-size: 7.5pt; line-height: 1.3; }

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Python 3.14 and 3.15 support
 - `descent` example: illustrated report with full-bleed generative artwork
+- `earthquakes` example: a year of USGS earthquake data visualized with D3.js
 
 ### Changed
 - Increased minimum supported Python version to 3.11

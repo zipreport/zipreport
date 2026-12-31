@@ -18,11 +18,12 @@ permissive license.
 *[Eleven kilometres down](examples/code/descent/): a Jinja template, artwork generated in Python and charts drawn in the
 browser, rendered as a single [PDF](examples/samples/descent_output.pdf).*
 
-**PagedJS Examples:**
+**Examples:**
 
 | Example                                                   | Description                                             | Output                                                 |
 |-----------------------------------------------------------|---------------------------------------------------------|--------------------------------------------------------|
 | [descent](examples/code/descent/)                         | Illustrated report with full-bleed generative artwork   | [PDF](examples/samples/descent_output.pdf)             |
+| [earthquakes](examples/code/earthquakes/)                 | A year of live USGS earthquake data, drawn with D3.js   | [PDF](examples/samples/earthquakes_output.pdf)         |
 | [pagedjs](examples/code/pagedjs/)                         | Basic PagedJS with matplotlib graphics and radar charts | [PDF](examples/samples/pagedjs_output.pdf)             |
 | [executive_report](examples/code/executive_report/)       | Modern executive report with KPIs, charts, and TOC      | [PDF](examples/samples/executive_report_output.pdf)    |
 | [product_brochure](examples/code/product_brochure/)       | Software product brochure with pricing and testimonials | [PDF](examples/samples/product_brochure_output.pdf)    |

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The restless year, {{ year }}</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+    <section class="cover">
+        <svg id="globe"></svg>
+        <h1>The restless year</h1>
+        <p class="lead"><b data-value="count"></b> earthquakes of magnitude {{ min_magnitude }} or more shook the planet in {{ year }}. Every one is plotted in this report.</p>
+    </section>
+
+    <section class="timeline">
+        <svg id="timeline"></svg>
+        <h2>An earthquake every <span data-value="interval"></span> minutes</h2>
+        <p class="lead">One turn of the dial is the year. Each dot is an earthquake, further out the stronger it was. A burst of dots after a large one is its aftershocks.</p>
+    </section>
+
+    <section class="energy">
+        <svg id="energy"></svg>
+        <h2>One earthquake released <span data-value="share"></span> of the energy</h2>
+        <p class="lead">Circle area is energy. Each step up in magnitude means about 32 times more of it, so the largest earthquake can outweigh all the others. Grey is the <span data-value="rest"></span> smallest combined.</p>
+        <ol id="largest"></ol>
+    </section>
+
+    <section class="deep">
+        <svg id="deep"></svg>
+        <h2><span data-value="tonga"></span> of <span data-value="deep"></span> deep earthquakes struck beneath Fiji and Tonga</h2>
+        <p class="lead">Seen from the side, between 15° and 25° south, they trace the Pacific plate itself, sinking westward into the mantle. Depth and distance share one scale.</p>
+        <p class="map-title">All <span data-value="count"></span> earthquakes, with those deeper than 300 km in red</p>
+        <p class="source">Data: U.S. Geological Survey earthquake catalog, magnitude {{ min_magnitude }} and above. Depths of exactly 10 km are often a default for shallow earthquakes. Energy is estimated from magnitude. Land: Natural Earth.</p>
+    </section>
+
+    <script src="js/report.js"></script>
+    <script>drawReport({{ quakes|json }}, {{ year }});</script>
+</body>
+</html>

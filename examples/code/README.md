@@ -51,6 +51,19 @@ Illustrated field report that descends the Pacific, one ocean zone per page, fea
 - Table of contents placed on a true-scale depth diagram, with PagedJS page numbers
 - Bundled open-licensed fonts, and no dependencies besides zipreport-lib
 
+### earthquakes
+
+A year of earthquakes from the USGS catalog, drawn as vector graphics with D3.js, featuring:
+- Globe, radial timeline, circle packing, cross-section and world map
+- Headlines and figures calculated from the data
+- Full-bleed pages with plain CSS, without PagedJS
+
+2025 is bundled with the report; other years are downloaded from the USGS:
+
+```shell
+python main.py output.pdf 2010
+```
+
 ### product_brochure
 
 Software product brochure template with PagedJS featuring:

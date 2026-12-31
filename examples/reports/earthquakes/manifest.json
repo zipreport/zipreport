@@ -1,0 +1,8 @@
+{
+  "author": "ZipReport",
+  "title": "The restless year",
+  "description": "A year of earthquakes from the USGS catalog, visualized with D3.js",
+  "version": "1.0.0",
+  "useJSEvent": true,
+  "params": ["year", "min_magnitude", "quakes"]
+}

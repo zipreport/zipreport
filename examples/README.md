@@ -25,6 +25,7 @@ Python scripts demonstrating how to use the ZipReport library. Most examples req
 | `pagedjs/`            | PagedJS client-side pagination with matplotlib graphics  | zipreport-server |
 | `executive_report/`   | Modern executive report with KPIs, charts, and TOC       | zipreport-server |
 | `descent/`            | Illustrated report with full-bleed generative artwork    | zipreport-server |
+| `earthquakes/`        | A year of USGS earthquake data, drawn with D3.js         | zipreport-server |
 | `product_brochure/`   | Software product brochure with pricing and testimonials  | zipreport-server |
 | `analytics_dashboard/`| Single-page site analytics dashboard with charts         | zipreport-server |
 | `print_css_chrome/`   | CSS Paged Media features (Chrome-compatible)             | zipreport-server |
@@ -47,6 +48,7 @@ Report template source directories. Each directory can be used directly or packa
 | `pagedjs/`            | PagedJS templates with TOC and radar charts              |
 | `executive_report/`   | Modern executive report template with PagedJS            |
 | `descent/`            | Illustrated full-bleed report template with PagedJS      |
+| `earthquakes/`        | Data-driven report template with D3.js                   |
 | `product_brochure/`   | Software product brochure template with PagedJS          |
 | `analytics_dashboard/`| Single-page analytics dashboard template                  |
 | `print_css/`          | CSS Paged Media template for WeasyPrint                  |

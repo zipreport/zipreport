@@ -1,6 +1,6 @@
 # Release Notes
 
-## Latest Changes
+## 2.4.1
 
 * Updated WeasyPrint minimum dependency to >= 70.0, which fixes remote code execution through EPS images when Ghostscript is installed (CVE-2026-106443);
 

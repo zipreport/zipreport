@@ -6,7 +6,7 @@ pytest-cov>=7.1.0
 tox==4.71.1
 testcontainers==4.16.0
 Pillow>=13.0.0
-weasyprint>=68.0
+weasyprint>=70.0
 mkdocs-material==9.8.3
 mdx-include>=1.4.2
 pymdown-extensions>=14.1

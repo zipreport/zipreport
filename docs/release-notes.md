@@ -1,5 +1,9 @@
 # Release Notes
 
+## Latest Changes
+
+* Updated WeasyPrint minimum dependency to >= 70.0, which fixes remote code execution through EPS images when Ghostscript is installed (CVE-2026-106443);
+
 ## 2.4.0
 
 * Report files with directory entries, such as those created with zip -r, can now be loaded;

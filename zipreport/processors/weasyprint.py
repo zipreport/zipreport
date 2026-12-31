@@ -2,6 +2,7 @@ import io
 from weasyprint import HTML, URLFetcher
 from weasyprint.urls import URLFetcherResponse
 
+from zipreport.misc.resources import find_resource
 from zipreport.processors.interface import ProcessorInterface
 from zipreport.report import ReportFile, JobResult, ReportJob
 from zipreport.report.const import REPORT_FILE_NAME
@@ -42,9 +43,8 @@ class ZptURLFetcher(URLFetcher):
             return "font/otf"
         return None
 
-    def _make_response(self, url, path):
+    def _make_response(self, url, path, file_obj):
         """Create a URLFetcherResponse for a file from the report"""
-        file_obj = self._zpt.get(path)
         # Read bytes from the file object
         data = file_obj.read()
         mime_type = self._get_mime_type(path)
@@ -52,6 +52,9 @@ class ZptURLFetcher(URLFetcher):
         # Use a non-file URL to prevent WeasyPrint from trying to read
         # the file from disk later (it extracts path from file:// URLs)
         safe_url = f"memory://zpt/{path}"
+        if mime_type == "text/css":
+            # base for the url() and @import references inside the stylesheet
+            safe_url = url
         return URLFetcherResponse(safe_url, body=data, headers=headers)
 
     def fetch(self, url, headers=None):
@@ -64,23 +67,13 @@ class ZptURLFetcher(URLFetcher):
         if url.startswith("file://"):
             url = url[7:]
 
-        # Try the URL as-is first (handles relative paths like "data/image.png")
-        if self._zpt.exists(url):
-            return self._make_response(original_url, url)
-
-        # Strip leading slash and try again
-        if url.startswith("/"):
-            stripped = url.lstrip("/")
-            if self._zpt.exists(stripped):
-                return self._make_response(original_url, stripped)
-
-            # For absolute paths, try to find a matching relative path in the report
-            # by progressively stripping path components from the left
-            parts = url.split("/")
-            for i in range(1, len(parts)):
-                relative_path = "/".join(parts[i:])
-                if self._zpt.exists(relative_path):
-                    return self._make_response(original_url, relative_path)
+        # Try the URL as-is first. WeasyPrint resolves relative URLs against the
+        # current directory, so for absolute paths strip components from the left
+        parts = url.split("/")
+        for i in range(len(parts) if url.startswith("/") else 1):
+            found = find_resource(self._zpt, "/".join(parts[i:]))
+            if found is not None:
+                return self._make_response(original_url, *found)
 
         return super().fetch(original_url, headers)
 

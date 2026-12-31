@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `MIMEProcessor` now supports `data:` and `cid:` sources, query strings, `./` paths and percent-encoded file names
 - `MIMEProcessor.process()` now returns a failed `JobResult` when a file is missing, instead of raising `FsError`
 - `MIMEProcessor` no longer rewrites file names outside `src` attributes and the `href` of `link` tags, such as in `background` attributes or Outlook conditional comments
+- PDFs made with `WeasyPrintProcessor` now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files
 
 ## [2.3.0] - 2025-01-25
 

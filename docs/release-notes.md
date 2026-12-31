@@ -41,6 +41,8 @@
 
 ## 2.0.0
 
+See [migrating to v2](migration-v2.md) for upgrade instructions.
+
 ### Features
 
 * Removal of ZipReport-Cli and WkHtml2Pdf Processors;

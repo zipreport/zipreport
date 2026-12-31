@@ -35,6 +35,7 @@ nav:
   - cli.md
   - faq.md
   - security.md
+  - Migrating to v2: migration-v2.md
   - release-notes.md
 
 markdown_extensions:

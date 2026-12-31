@@ -5,15 +5,17 @@ on:
     types: [created]
 
 jobs:
-  deploy:
+  build:
 
     runs-on: ubuntu-latest
 
     permissions:
-      id-token: write
+      contents: read
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -28,10 +30,27 @@ jobs:
       run: |
         python setup.py sdist
 
+    - uses: actions/upload-artifact@v7
+      with:
+        name: dist
+        path: dist/
+
+  deploy:
+    # separate job: only this one can request a PyPI token (trusted publishing)
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: dist
+        path: dist/
+
     - name: Publish distribution 📦 to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
-      with:
-        password: ${{ secrets.PYPI_API_TOKEN }}
 
   sbom:
     # runs after publishing, so a failure here can't block a release

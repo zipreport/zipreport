@@ -1,0 +1,33 @@
+name: Dependency audit
+
+on:
+  push:
+    branches: [ master, development ]
+  pull_request:
+    branches: [ master, development ]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  pip-audit:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+
+    - name: Audit dependencies
+      run: |
+        python -m pip install pip-audit==2.10.1
+        # GHSA-rr9w-vmjp-9cg9: crash in Pillow's ImageMath, not used here or by weasyprint; no fixed version yet
+        pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9

@@ -1,5 +1,7 @@
 import io
+import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from PIL import Image
@@ -96,3 +98,19 @@ class TestReportRenderServer:
         assert result.success is True
         buf = result.report.read()
         assert len(buf) > 1000
+
+    def test_render_twice_uses_latest_data(self, api_url, api_key):
+        path = Path(self.temp_dir) / "pages"
+        path.mkdir()
+        (path / "manifest.json").write_text(json.dumps({
+            "title": "t", "author": "a", "description": "d", "version": "1", "params": ["pages"]
+        }))
+        (path / "index.html").write_text(
+            "{% for i in range(pages) %}<p style='break-after: page'>{{ i }}</p>{% endfor %}<p>end</p>"
+        )
+        zpt = ReportFileLoader.load(path)
+        client = ZipReport(api_url, api_key)
+        for pages in (1, 3):
+            result = client.render_defaults(zpt, {"pages": pages})
+            assert result.success is True
+            assert len(re.findall(rb"/Type\s*/Page\b", result.report.read())) == pages + 1

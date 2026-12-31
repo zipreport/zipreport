@@ -59,16 +59,33 @@ class InMemoryZip:
         except Exception as e:
             raise InMemoryZipError("Error reading Zip file: {}".format(e))
 
+    def _close(self):
+        """
+        Close the internal zip file, keeping only the latest version of each file
+        :return:
+        """
+        latest = {info.filename: info for info in self._zip.infolist()}
+        if len(latest) < len(self._zip.infolist()):
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as dest:
+                dest.comment = self._zip.comment
+                for info in latest.values():
+                    dest.writestr(info, self._zip.read(info))
+            self._zip.close()
+            self._buffer = buffer
+        else:
+            self._zip.close()
+
     def get_buffer(self) -> io.BytesIO:
         """
-        Get internal buffer
-        Note: this will force a close on the internal zip file; no other operations can be done afterwards
+        Get a copy of the internal buffer
+        Note: the zip file is flushed and reopened, and can still be used afterwards
         :return:
         """
         if not self.is_open():
             raise InMemoryZipError("Cannot get_buffer(); Zip is already closed.")
         # flush file, clone stream, reopen file
-        self._zip.close()
+        self._close()
         self._buffer.seek(0)
         result = io.BytesIO(self._buffer.read())
         self.new(self._buffer)
@@ -81,7 +98,7 @@ class InMemoryZip:
         """
         if not self.is_open():
             raise InMemoryZipError("Cannot get_buffer(); Zip is already closed.")
-        self._zip.close()
+        self._close()
         self._buffer.seek(0)
         result = io.BytesIO(self._buffer.read())
         self._buffer = None
@@ -97,7 +114,7 @@ class InMemoryZip:
         if not self.is_open():
             raise InMemoryZipError("Cannot save(); Zip is already closed.")
         try:
-            self._zip.close()
+            self._close()
             self._buffer.seek(0)
             with open(dest_file, "wb", buffering=0) as f:
                 f.write(self._buffer.read())

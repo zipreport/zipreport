@@ -1,6 +1,7 @@
 import io
 import os
 import tempfile
+import zipfile
 from pathlib import Path
 from shutil import rmtree
 
@@ -77,3 +78,25 @@ class TestZip(BaseZipTest):
             if not i.endswith("/"):
                 result.append(i)
         return result
+
+    def test_overwrite_saves_only_latest(self):
+        tmp = tempfile.mkdtemp()
+        path = os.path.join(tmp, "out.zip")
+        for save in ("get_buffer", "save_stream", "save"):
+            zfs = ZipFs(InMemoryZip())
+            zfs.add("a.txt", b"old")
+            zfs.add("b.txt", b"other")
+            zfs.add("a.txt", b"new", overwrite=True)
+            backend = zfs.get_backend()
+            backend.zip().comment = b"comment"
+            if save == "save":
+                backend.save(path)
+                source = path
+            else:
+                source = getattr(backend, save)()
+            with zipfile.ZipFile(source) as saved:
+                assert sorted(saved.namelist()) == ["a.txt", "b.txt"], save
+                assert saved.comment == b"comment", save
+                assert saved.read("a.txt") == b"new", save
+                assert saved.read("b.txt") == b"other", save
+        rmtree(tmp, ignore_errors=True)

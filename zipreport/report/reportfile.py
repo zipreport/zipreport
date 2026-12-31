@@ -65,4 +65,4 @@ class ReportFile:
         Saves current report to a buffer
         :return: io.BytesIO
         """
-        return self._fs.get_backend().save_stream()
+        return self._fs.get_backend().get_buffer()

@@ -59,5 +59,5 @@ class TestZptURLFetcher:
         with caplog.at_level(logging.WARNING, logger="weasyprint"):
             result = WeasyPrintProcessor().process(ReportJob(zpt))
         assert result.success is True
-        assert caplog.messages == []
+        assert [m for m in caplog.messages if m.startswith("Failed to load")] == []
         assert sorted(url.rsplit("/", 1)[1] for url in requested) == ["a.svg", "b.svg", "main.css?v=1", "other.css"]

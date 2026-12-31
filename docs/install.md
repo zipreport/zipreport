@@ -2,8 +2,9 @@
 
 ## Required dependencies
 
+* Python >= 3.11
 * jinja2 >= 3.1
-* requests >= 2.22.0
+* requests >= 2.32.4
 * markupsafe >= 2.0
 * WeasyPrint >= 68.0 (optional, see below)
 

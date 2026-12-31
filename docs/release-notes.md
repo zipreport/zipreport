@@ -44,6 +44,7 @@
 ### Features
 
 * Removal of ZipReport-Cli and WkHtml2Pdf Processors;
+* JS-triggered rendering now uses `console.log('zpt-view-ready')` instead of dispatching a `zpt-view-ready` event; older templates must be updated;
 * Added support for [zipreport-server](https://github.com/zipreport/zipreport-server) v2.0.0 - this is now the preferred processor;
 * Updated examples and unit tests;
 * Removed/updated ReportJob parameters to match zipreport-server usage;

@@ -3,8 +3,9 @@
 
 # Welcome to ZipReport documentation
 
-[![Tests](https://github.com/zipreport/zipreport/workflows/Tests/badge.svg?branch=master)](https://github.com/zipreport/zipreport/actions)
+[![Tests](https://github.com/zipreport/zipreport/actions/workflows/tox-tests.yml/badge.svg?branch=master)](https://github.com/zipreport/zipreport/actions/workflows/tox-tests.yml)
 [![pypi](https://img.shields.io/pypi/v/zipreport-lib.svg)](https://pypi.org/project/zipreport-lib/)
+[![python](https://img.shields.io/pypi/pyversions/zipreport-lib.svg)](https://pypi.org/project/zipreport-lib/)
 [![license](https://img.shields.io/pypi/l/zipreport-lib.svg)](https://github.com/zipreport/zipreport/blob/master/LICENSE)
 
 

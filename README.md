@@ -1,167 +1,130 @@
 # ZipReport
 
-[![Tests](https://github.com/zipreport/zipreport/workflows/Tests/badge.svg?branch=master)](https://github.com/zipreport/zipreport/actions)
+[![Tests](https://github.com/zipreport/zipreport/actions/workflows/tox-tests.yml/badge.svg?branch=master)](https://github.com/zipreport/zipreport/actions/workflows/tox-tests.yml)
 [![pypi](https://img.shields.io/pypi/v/zipreport-lib.svg)](https://pypi.org/project/zipreport-lib/)
+[![python](https://img.shields.io/pypi/pyversions/zipreport-lib.svg)](https://pypi.org/project/zipreport-lib/)
 [![license](https://img.shields.io/pypi/l/zipreport-lib.svg)](https://github.com/zipreport/zipreport/blob/master/LICENSE)
 
----
-
-**Documentation:** [https://zipreport.github.io/zipreport/](https://zipreport.github.io/zipreport/)
-
----
-
-Transform HTML templates into beautiful PDF or MIME reports, with full CSS and client Javascript support, under a
+Transform HTML templates into beautiful PDF or MIME reports, with full CSS and client-side JavaScript support, under a
 permissive license.
 
-[![Seven pages of the descent example, from the ocean surface to the Challenger Deep](https://raw.githubusercontent.com/zipreport/zipreport/master/examples/samples/descent_preview.jpg)](examples/samples/descent_output.pdf)
+**Documentation:** [zipreport.github.io/zipreport](https://zipreport.github.io/zipreport/)
 
-*[Eleven kilometres down](examples/code/descent/): a Jinja template, artwork generated in Python and charts drawn in the
-browser, rendered as a single [PDF](examples/samples/descent_output.pdf).*
+[![Seven pages of the descent example, from the ocean surface to the Challenger Deep](https://raw.githubusercontent.com/zipreport/zipreport/master/examples/samples/descent_preview.jpg)](https://github.com/zipreport/zipreport/blob/master/examples/samples/descent_output.pdf)
 
-**Examples:**
+*[Eleven kilometres down](https://github.com/zipreport/zipreport/tree/master/examples/code/descent): a Jinja template, artwork generated in Python and charts drawn in the
+browser, rendered as a single [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/descent_output.pdf).*
 
-| Example                                                   | Description                                             | Output                                                 |
-|-----------------------------------------------------------|---------------------------------------------------------|--------------------------------------------------------|
-| [descent](examples/code/descent/)                         | Illustrated report with full-bleed generative artwork   | [PDF](examples/samples/descent_output.pdf)             |
-| [earthquakes](examples/code/earthquakes/)                 | A year of live USGS earthquake data, drawn with D3.js   | [PDF](examples/samples/earthquakes_output.pdf)         |
-| [pagedjs](examples/code/pagedjs/)                         | Basic PagedJS with matplotlib graphics and radar charts | [PDF](examples/samples/pagedjs_output.pdf)             |
-| [executive_report](examples/code/executive_report/)       | Modern executive report with KPIs, charts, and TOC      | [PDF](examples/samples/executive_report_output.pdf)    |
-| [product_brochure](examples/code/product_brochure/)       | Software product brochure with pricing and testimonials | [PDF](examples/samples/product_brochure_output.pdf)    |
-| [analytics_dashboard](examples/code/analytics_dashboard/) | Single-page site analytics dashboard (A4 landscape)     | [PDF](examples/samples/analytics_dashboard_output.pdf) |
+## Examples
 
-**Highlights**:
+| Example | Description | Output |
+|---|---|---|
+| [descent](https://github.com/zipreport/zipreport/tree/master/examples/code/descent) | Illustrated report with full-bleed generative artwork | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/descent_output.pdf) |
+| [earthquakes](https://github.com/zipreport/zipreport/tree/master/examples/code/earthquakes) | A year of USGS earthquake data, drawn with D3.js | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/earthquakes_output.pdf) |
+| [executive_report](https://github.com/zipreport/zipreport/tree/master/examples/code/executive_report) | Executive report with KPIs, charts and table of contents | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/executive_report_output.pdf) |
+| [product_brochure](https://github.com/zipreport/zipreport/tree/master/examples/code/product_brochure) | Software product brochure with pricing and testimonials | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/product_brochure_output.pdf) |
+| [analytics_dashboard](https://github.com/zipreport/zipreport/tree/master/examples/code/analytics_dashboard) | Single-page site analytics dashboard (A4 landscape) | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/analytics_dashboard_output.pdf) |
+| [pagedjs](https://github.com/zipreport/zipreport/tree/master/examples/code/pagedjs) | PagedJS with matplotlib graphics and a D3.js radar chart | [PDF](https://github.com/zipreport/zipreport/blob/master/examples/samples/pagedjs_output.pdf) |
 
-- Create your reports using Jinja templates;
-- Customize the Jinja Environment();
-- Dynamic image support (embedding of runtime-generated images);
-- Reports are packed in a single file for easy distribution or bundling;
-- Optional MIME processor to embed resources in a single email message;
-- Support for browser-generated JS content (with zipreport-server);
-- Support for headers, page numbers and ToC (using [PagedJS](https://pagedjs.org/), see details below);
+More in [examples](https://github.com/zipreport/zipreport/tree/master/examples), including WeasyPrint and MIME email.
 
-**Requirements**:
+## Features
 
-- Python >= 3.11
-- Jinja2 >= 3.1
-- Compatible backend for PDF generation (zipreport-server or WeasyPrint);
+- Create reports using Jinja templates, with a customizable Jinja environment
+- Embed images generated at runtime by Python functions
+- Draw content in the browser with JavaScript libraries such as D3.js (with zipreport-server)
+- Add headers, page numbers and tables of contents with [PagedJS](https://pagedjs.org/) (with zipreport-server)
+- Pack each report in a single file for easy distribution or bundling
+- Generate MIME email messages with all resources embedded
+- Preview and build templates with the [command-line tool](https://zipreport.github.io/zipreport/cli/)
 
-### v2.x.x breaking changes
+## Installation
 
-Starting with zipreport 2.0.0, support for the electron-based zipreport-cli rendering backend is removed; using
-a [zipreport-server](https://github.com/zipreport/zipreport-server) version 2.0.0 or later - preferably using a docker
-container,
-is now the recommended approach.
+Requires Python 3.11 or later.
 
-The behavior of the JS event approach has also changed; PDF rendering can now be triggered via console message,
-instead of dispatching an event. **If you use JS events to trigger rendering, you need to update your templates**.
-
-Old method:
-
-```javascript
-    (
-...)
-// signal PDF generation after all DOM changes are performed
-document.dispatchEvent(new Event('zpt-view-ready'))
-(...)
+```shell
+pip install zipreport-lib
 ```
 
-New method, starting with v2.0.0:
+PDF generation needs a rendering backend. The recommended one is
+[zipreport-server](https://github.com/zipreport/zipreport-server), which can be run with Docker (AMD64). The API key must
+have at least 32 characters:
 
-```javascript
-    (
-...)
-// signal PDF generation after all DOM changes are performed
-console.log('zpt-view-ready')
-(...)
+```shell
+docker run -d -p 6543:6543 -e ZIPREPORT_API_KEY="zipreport-example-key-change-me-0123456789" \
+    ghcr.io/zipreport/zipreport-server:3.1.0
 ```
 
-### Installation
+## Quick start
 
-Installing via pip:
+A report template is a folder with a manifest and an HTML page. Create `report/manifest.json`:
 
-```shell script
-$ pip install zipreport-lib
+```json
+{
+  "author": "Your name",
+  "title": "Example report",
+  "description": "A minimal report",
+  "version": "1.0",
+  "params": ["title", "colors"]
+}
 ```
 
-##### TL;DR; example
+And `report/index.html`:
 
-Using zipreport-server backend to render a report file:
+```html
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>{{ title }}</h1>
+    <ul>{% for color in colors %}<li>{{ color }}</li>{% endfor %}</ul>
+</body>
+</html>
+```
+
+Then render it to PDF:
 
 ```python
 from zipreport import ZipReport
-from zipreport.report import ReportFileLoader
+from zipreport.report import ReportFileBuilder, ReportFileLoader
 
-# existing zpt template
-report_file = "report.zpt"
+# build the report from the template folder
+status, zfs = ReportFileBuilder.build_zipfs("report")
+if not status.success():
+    raise SystemExit(status.get_errors())
+report = ReportFileLoader.load_zipfs(zfs)
 
-# output file
-output_file = "result.pdf"
-
-# template variables
-report_data = {
-    'title': "Example report using Jinja templating",
-    'color_list': ['red', 'blue', 'green'],
-    'description': 'a long text field with some filler description',
-}
-
-# load report from file
-zpt = ReportFileLoader.load(report_file)
-
-# initialize api client
+# render it using zipreport-server
 client = ZipReport("http://127.0.0.1:6543", "zipreport-example-key-change-me-0123456789")
-job = client.create_job(zpt)
+job = client.create_job(report)
+result = client.render(job, {"title": "Hello from ZipReport", "colors": ["red", "blue", "green"]})
 
-# generate a PDF by calling the processor, using the API client
-# this method returns a JobResult
-result = client.render(job, report_data)
-
-# if PDF generation was successful, save to file
 if result.success:
-    with open(output_file, 'wb') as rpt:
-        rpt.write(result.report.read())
+    with open("result.pdf", "wb") as f:
+        f.write(result.report.read())
+else:
+    print(result.error)
 ```
 
-### Testing
+If the page is built with JavaScript, call `job.use_jsevent(True)` and have the page run `console.log("zpt-view-ready")`
+when it is ready to print. See [building templates](https://zipreport.github.io/zipreport/build_templates/) for details.
 
-Running the test suite:
+## Backends
 
-```shell script
-$ pip install -r requirements-dev.txt
-$ pytest tests/
+| Backend | Output | JavaScript | Notes |
+|---|---|---|---|
+| [zipreport-server](https://github.com/zipreport/zipreport-server) | PDF | Yes | Headless browser service; recommended |
+| [WeasyPrint](https://weasyprint.org/) | PDF | No | Limited CSS; install with `pip install "zipreport-lib[weasyprint]"` |
+| MIME | Email message | No | Built in |
+
+## Testing
+
+```shell
+pip install -r requirements-dev.txt
+pytest tests/
 ```
 
-Integration tests in `tests/server/` start a [zipreport-server](https://github.com/zipreport/zipreport-server) container
-using [testcontainers](https://testcontainers-python.readthedocs.io/), and require a running Docker daemon.
-
-### Paged.js
-
-[PagedJS](https://www.pagedjs.org/) is an amazing javascript library that performs pagination of HTML documents for
-print,
-under MIT license. It acts as polyfill for W3C specification for print, and allows the creation of headers, footers,
-page numbers, table of contents, etc. in the browser.
-
-To use PagedJS capabilities, [zipreport-server](https://github.com/zipreport/zipreport-server) must be used as a
-backend.
-
-### Available backends
-
-#### Zipreport-Server
-
-[zipreport-server](https://github.com/zipreport/zipreport-server) is a headless browser daemon orchestrator, designed
-specifically to work with ZipReport. It can be
-either installed locally or run via docker.
-
-zipreport-server is the only supported backend that enables full usage of client-side JavaScript and leveraging the
-PagedJS
-capabilities.
-
-#### WeasyPrint
-
-This backend is provided for compatibility. For new projects, please use zipreport-server.
-
-[WeasyPrint](https://weasyprint.org/) is a popular Python library to generate PDFs from HTML. It doesn't support
-JavaScript,
-and CSS is limited.
+Integration tests in `tests/server/` start a zipreport-server container using
+[testcontainers](https://testcontainers-python.readthedocs.io/), and require a running Docker daemon.
 
 ## Sponsors
 
@@ -169,4 +132,4 @@ The [ZipReport Project](https://github.com/zipreport/) is sponsored exclusively 
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT License - see the [LICENSE](https://github.com/zipreport/zipreport/blob/master/LICENSE) file for details

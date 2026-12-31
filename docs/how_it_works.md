@@ -266,7 +266,7 @@ This class will create an API client, as well as a default *ReportJob*, simplify
 Constructor:
 
 ```python
-ZipReport(url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False)
+ZipReport(url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False, timeout=None)
 ```
 
 *url* is the API endpoint url, *api_key* is the API authentication token, and *secure_ssl* enables or disables full
@@ -274,6 +274,9 @@ certificate
 chain verification on SSL certificates for HTTPS endpoints. *api_version* specifies the API version to connect;
 currently,
 only v2 is implemented.
+
+*timeout* is the HTTP timeout, in seconds, as used by the requests library. It applies separately to sending the report
+and to waiting for the response. The default is 30 seconds more than the job timeout (see *ReportJob.set_job_timeout()*).
 
 Code example:
 

@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ReportFile.save()` no longer closes the report, so the same report can be rendered and sent more than once (not from several threads at the same time)
 - Report templates can be loaded from `.`, including `zipreport debug .`, and `DiskFs` accepts `/`
 - `DiskFs` with a base path of `..` no longer allows reading files above it
+- `ZipReport` and `ZipReportClient` no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout; set the new `timeout` parameter if you need longer
 
 ## [2.3.0] - 2025-01-25
 

@@ -66,7 +66,7 @@ class ZipReport(BaseReport):
     """
 
     def __init__(
-        self, url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False
+        self, url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False, timeout=None
     ):
         """
         Constructor
@@ -74,9 +74,10 @@ class ZipReport(BaseReport):
         :param api_key: zipreport-server api key
         :param api_version: api version (default 2)
         :param secure_ssl: if true, verifies CA validity for SSL certificates (default false)
+        :param timeout: requests timeout; if None, it is calculated from the job timeout
         """
         super(ZipReport, self).__init__(
-            ZipReportProcessor(ZipReportClient(url, api_key, api_version, secure_ssl))
+            ZipReportProcessor(ZipReportClient(url, api_key, api_version, secure_ssl, timeout))
         )
 
 

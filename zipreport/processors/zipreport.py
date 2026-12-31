@@ -11,8 +11,11 @@ class ZipReportClient:
     zipreport-server API Client
     """
 
+    # seconds to wait for a response after the job timeout expires
+    RESPONSE_MARGIN_S = 30
+
     def __init__(
-        self, url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False
+        self, url: str, api_key: str, api_version: int = 2, secure_ssl: bool = False, timeout=None
     ):
         """
         Constructor
@@ -20,12 +23,25 @@ class ZipReportClient:
         :param api_key: API key
         :param api_version: API version (default 2)
         :param secure_ssl: check SSL CA (default False)
+        :param timeout: requests timeout; if None, it is calculated from the job timeout
         """
         self._api_key = api_key
         self._url = url
         self._secure_ssl = secure_ssl
         self._api_version = api_version
+        self._timeout = timeout
         # assemble headers
+
+    def get_timeout(self, job: ReportJob):
+        """
+        Get the HTTP timeout for a job
+        :param job: ReportJob
+        :return: requests timeout value
+        """
+        if self._timeout is not None:
+            return self._timeout
+        # requests also applies the connect timeout to the whole upload, so don't use a shorter one
+        return job.get_options()[const.OPT_JOB_TIMEOUT] + self.RESPONSE_MARGIN_S
 
     def exec(self, job: ReportJob) -> JobResult:
         """
@@ -46,7 +62,7 @@ class ZipReportClient:
         try:
             with requests.Session() as session:
                 session.headers["X-Auth-Key"] = self._api_key
-                r = session.post(url, verify=self._secure_ssl, files=request_data)
+                r = session.post(url, verify=self._secure_ssl, files=request_data, timeout=self.get_timeout(job))
 
                 if r.status_code == 200:
                     if r.headers.get("Content-Type") == "application/pdf":

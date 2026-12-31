@@ -13,6 +13,9 @@
 * Report templates can be loaded from ., including zipreport debug ., and DiskFs accepts /;
 * DiskFs with a base path of .. no longer allows reading files above it;
 * ZipReport and ZipReportClient no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout; set the new timeout parameter if you need longer;
+* MIMEProcessor now supports data: and cid: sources, query strings, ./ paths and percent-encoded file names;
+* MIMEProcessor.process() now returns a failed JobResult when a file is missing, instead of raising FsError;
+* MIMEProcessor no longer rewrites file names outside src attributes and the href of link tags, such as in background attributes or Outlook conditional comments;
 
 ## 2.3.0
 

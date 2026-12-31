@@ -1,3 +1,5 @@
+import pytest
+
 from zipreport.fileutils.pathcache import PathCache
 
 
@@ -48,3 +50,36 @@ class TestPathCache:
         items = cache.list_dirs("a")
         assert len(items) == 1
         assert items[0] == "b/"
+
+    def build(self, items):
+        cache = PathCache()
+        try:
+            for i in items:
+                cache.add(i)
+        except TypeError as e:
+            pytest.fail("PathCache.add() crashed on {}: {}".format(items, e))
+        return cache
+
+    def test_issue_44_nested_dir_entry_before_parent(self):
+        cache = self.build(["assets/images/", "assets/", "assets/images/foo.png"])
+        assert cache.list("") == ["assets/", "assets/images/", "assets/images/foo.png"]
+
+    def test_issue_44_dir_entry_after_contents(self):
+        cache = self.build(["assets/images/foo.png", "assets/"])
+        assert cache.list("") == ["assets/", "assets/images/", "assets/images/foo.png"]
+        assert cache.path_exists("assets/images") is True
+        assert cache.list_files("assets/images") == ["foo.png"]
+
+    def test_issue_44_empty_dir_entry_is_a_dir(self):
+        cache = self.build(["empty/", "a/b/", "item.txt"])
+        assert cache.path_exists("empty") is True
+        assert cache.path_exists("a/b") is True
+        assert cache.list_files("") == ["item.txt"]
+        assert cache.list_dirs("") == ["empty/", "a/"]
+
+    def test_issue_44_guard_files_stay_files(self):
+        cache = self.build(["assets.txt", "assets/foo.png", "assets/foo"])
+        assert cache.file_exists("assets.txt") is True
+        assert cache.file_exists("assets/foo") is True
+        assert cache.list_files("assets") == ["foo.png", "foo"]
+        assert cache.list_dirs("") == ["assets/"]

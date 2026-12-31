@@ -12,19 +12,19 @@ class PathCache:
 
     def add(self, item: str):
         """
-        Add a file to the path cache
-        :param item:
+        Add a file or directory to the path cache
+        :param item: path; directories end with the separator
         :return:
         """
-        item = Path(item)
         root = self._cache
-        parts = list(item.parts)
-        file = parts.pop()
+        parts = list(Path(item).parts)
+        file = None if item.endswith(self._sep) else parts.pop()
         for p in parts:
             if p not in root:
                 root[p] = {}
             root = root[p]
-        root[file] = None
+        if file is not None:
+            root[file] = None
 
     def path_exists(self, path: str) -> bool:
         """

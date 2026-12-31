@@ -2,6 +2,7 @@
 
 ## Latest Changes
 
+* Report files with directory entries, such as those created with zip -r, can now be loaded;
 * The json template filter now escapes HTML characters, so untrusted data can't break out of a script tag;
 * Increased minimum supported Python version to 3.11;
 * Added Python 3.14 and 3.15 support;

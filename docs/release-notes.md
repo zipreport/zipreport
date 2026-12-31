@@ -1,6 +1,6 @@
 # Release Notes
 
-## Latest Changes
+## 2.4.0
 
 * Report files with directory entries, such as those created with zip -r, can now be loaded;
 * The json template filter now escapes HTML characters, so untrusted data can't break out of a script tag;
@@ -17,6 +17,8 @@
 * MIMEProcessor.process() now returns a failed JobResult when a file is missing, instead of raising FsError; check result.success;
 * MIMEProcessor no longer rewrites file names outside src attributes and the href of link tags, such as in background attributes or Outlook conditional comments;
 * PDFs made with WeasyPrintProcessor now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files;
+* The package no longer installs a top-level tests package;
+* Fixed the documentation link on PyPI;
 
 ## 2.3.0
 

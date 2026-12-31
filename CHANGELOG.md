@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.4.0] - 2026-12-31
 
 ### Added
 - Python 3.14 and 3.15 support
@@ -32,8 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DiskFs` with a base path of `..` no longer allows reading files above it
 - `MIMEProcessor` now supports `data:` and `cid:` sources, query strings, `./` paths and percent-encoded file names
 - PDFs made with `WeasyPrintProcessor` now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files
+- The package no longer installs a top-level `tests` package
+- The documentation link on PyPI
 
-## [2.3.0] - 2025-01-25
+## [2.3.0] - 2026-01-25
 
 ### Added
 - Python 3.13 support

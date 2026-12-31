@@ -1244,13 +1244,16 @@ logic.</p>
 <p>ZipReportProcessor can also be used in a simplified fashion, by using the helper class <em>ZipReport</em>.
 This class will create an API client, as well as a default <em>ReportJob</em>, simplifying the code implementation.</p>
 <p>Constructor:</p>
-<div class="highlight"><pre><span></span><code><span class="n">ZipReport</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">secure_ssl</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">ZipReport</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">api_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">secure_ssl</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p><em>url</em> is the API endpoint url, <em>api_key</em> is the API authentication token, and <em>secure_ssl</em> enables or disables full
 certificate
 chain verification on SSL certificates for HTTPS endpoints. <em>api_version</em> specifies the API version to connect;
 currently,
 only v2 is implemented.</p>
+<p><em>timeout</em> is the HTTP timeout, in seconds, as used by the requests library. It applies separately to sending the report
+and to waiting for the response. The default, <em>None</em>, is 30 seconds more than the job timeout (see <em>ReportJob.set_job_timeout()</em>);
+use <em>(None, None)</em> to wait forever. <em>ZipReportClient</em> has the same parameter.</p>
 <p>Code example:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">zipreport</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZipReport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">zipreport.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReportFileLoader</span>
@@ -1278,7 +1281,8 @@ only v2 is implemented.</p>
 </code></pre></div>
 <h4 id="mimeprocessor">MimeProcessor<a class="headerlink" href="#mimeprocessor" title="Permanent link">&para;</a></h4>
 <p><em>MIMEProcessor</em> generates a multipart MIME email message with all local resources embedded. It requires no local
-storage.</p>
+storage. If a local file is missing from the report, no message is generated: <em>result.success</em> is False, and
+<em>result.error</em> has the name of the file.</p>
 <p>Constructor:</p>
 <div class="highlight"><pre><span></span><code><span class="n">MIMEProcessor</span><span class="p">()</span>
 </code></pre></div>

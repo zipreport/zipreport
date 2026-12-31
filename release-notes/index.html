@@ -534,10 +534,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#latest-changes" class="md-nav__link">
+  <a href="#240" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Latest Changes
+        2.4.0
       
     </span>
   </a>
@@ -691,10 +691,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#latest-changes" class="md-nav__link">
+  <a href="#240" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Latest Changes
+        2.4.0
       
     </span>
   </a>
@@ -831,13 +831,25 @@
 
 
 <h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
-<h2 id="latest-changes">Latest Changes<a class="headerlink" href="#latest-changes" title="Permanent link">&para;</a></h2>
+<h2 id="240">2.4.0<a class="headerlink" href="#240" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Report files with directory entries, such as those created with zip -r, can now be loaded;</li>
 <li>The json template filter now escapes HTML characters, so untrusted data can't break out of a script tag;</li>
 <li>Increased minimum supported Python version to 3.11;</li>
 <li>Added Python 3.14 and 3.15 support;</li>
 <li>Updated requests minimum dependency to &gt;= 2.32.4;</li>
 <li>Documentation and examples now use zipreport-server 3.1.0, which requires an API key with at least 32 characters;</li>
+<li>Overwritten files are now stored once in saved reports; rendering a report twice no longer produces a PDF with the old data;</li>
+<li>ReportFile.save() no longer closes the report, so the same report can be rendered and sent more than once (not from several threads at the same time);</li>
+<li>Report templates can be loaded from <code>.</code>, including <code>zipreport debug .</code>, and DiskFs accepts <code>/</code>;</li>
+<li>DiskFs with a base path of <code>..</code> no longer allows reading files above it;</li>
+<li>ZipReport and ZipReportClient no longer wait forever: sending the report and waiting for the response are each limited to 30 seconds more than the job timeout; set the new timeout parameter if you need longer;</li>
+<li>MIMEProcessor now supports data: and cid: sources, query strings, ./ paths and percent-encoded file names;</li>
+<li>MIMEProcessor.process() now returns a failed JobResult when a file is missing, instead of raising FsError; check result.success;</li>
+<li>MIMEProcessor no longer rewrites file names outside src attributes and the href of link tags, such as in background attributes or Outlook conditional comments;</li>
+<li>PDFs made with WeasyPrintProcessor now include files with spaces or query strings in their URL, and images, fonts and stylesheets referenced from CSS files;</li>
+<li>The package no longer installs a top-level tests package;</li>
+<li>Fixed the documentation link on PyPI;</li>
 </ul>
 <h2 id="230">2.3.0<a class="headerlink" href="#230" title="Permanent link">&para;</a></h2>
 <h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
